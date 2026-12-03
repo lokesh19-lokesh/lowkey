@@ -281,9 +281,9 @@ export const PRODUCTS: Product[] = [
     isNewArrival: true,
     isFeatured: true,
     images: [
-      "/images/product-face-wash.jpg",
+      "/images/products/new-arrival-purifying-wash.jpg",
       "/images/products/bestseller-serum-pump.jpg",
-      "/images/collection-skincare.jpg",
+      "/images/featured/ritual-collection-v2.jpg",
     ],
     variants: [
       { id: "150ml", label: "150 ml / 5.0 fl oz", detail: "Frosted Glass Pump", price: 1450 },
@@ -392,9 +392,9 @@ export const PRODUCTS: Product[] = [
     badge: "New Arrival",
     isNewArrival: true,
     images: [
-      "/images/product-wellness.jpg",
+      "/images/products/new-arrival-nocturne-jar.jpg",
       "/images/products/bestseller-night-cream.jpg",
-      "/images/cat-healthcare.jpg",
+      "/images/featured/maison-story-v2.jpg",
     ],
     variants: [
       { id: "60caps", label: "60 Porcelain Capsules", detail: "Burgundy Ceramic Vessel", price: 2990 },
@@ -503,9 +503,9 @@ export const PRODUCTS: Product[] = [
     badge: "New Arrival",
     isNewArrival: true,
     images: [
-      "/images/cat-beauty.jpg",
-      "/images/product-beauty-serum.jpg",
-      "/images/product-hair-care.jpg",
+      "/images/products/new-arrival-velours-elixir.jpg",
+      "/images/products/bestseller-hydrating-cream.jpg",
+      "/images/categories/card-beauty-v4.jpg",
     ],
     variants: [
       { id: "bordeaux", label: "01 Maison Burgundy", detail: "Sheer Bitten Wine", price: 1390, swatchColor: "#500C1B" },
@@ -553,9 +553,9 @@ export const PRODUCTS: Product[] = [
     badge: "New Arrival",
     isNewArrival: true,
     images: [
-      "/images/product-hair-care.jpg",
-      "/images/product-wellness.jpg",
-      "/images/brand-story-atelier.jpg",
+      "/images/products/new-arrival-follicle-elixir.jpg",
+      "/images/products/bestseller-vitc-dropper.jpg",
+      "/images/featured/ritual-collection-v2.jpg",
     ],
     variants: [
       { id: "50ml", label: "50 ml / 1.7 fl oz", detail: "Burgundy Glass Pipette", price: 2350 },
