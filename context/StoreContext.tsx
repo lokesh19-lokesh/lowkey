@@ -69,7 +69,7 @@ const StoreContext = createContext<StoreContextValue | undefined>(undefined);
 const CART_KEY = "lowkey_cart_v1";
 const WISHLIST_KEY = "lowkey_wishlist_v1";
 const RECENT_KEY = "lowkey_recent_v1";
-const REGION_KEY = "lowkey_store_region_v1";
+const REGION_KEY = "lowkey_store_region_v2";
 
 const SERVER_SNAPSHOT: PersistedState = {
   cart: [],

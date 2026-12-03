@@ -162,7 +162,7 @@ export function StoreRegionDialog() {
 
   const [draftCode, setDraftCode] = useState<RegionCode>("IN");
 
-  // Auto-open once on Home page after LogoPreloader clears if no region stored yet
+  // Auto-open on Home page right after LogoPreloader completes if region not yet confirmed
   useEffect(() => {
     if (!isHydrated || pathname !== "/" || selectedRegion || autoShownRef.current) {
       return;
@@ -171,7 +171,7 @@ export function StoreRegionDialog() {
       autoShownRef.current = true;
       setDraftCode(detectedCode);
       openRegionModal();
-    }, 1850);
+    }, 2000);
     return () => clearTimeout(timer);
   }, [isHydrated, pathname, selectedRegion, detectedCode, openRegionModal]);
 
@@ -179,7 +179,11 @@ export function StoreRegionDialog() {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (isRegionModalOpen && !dialog.open) {
-      dialog.showModal();
+      try {
+        dialog.showModal();
+      } catch {
+        // Fallback if already open
+      }
     } else if (!isRegionModalOpen && dialog.open) {
       dialog.close();
     }
@@ -232,7 +236,7 @@ export function StoreRegionDialog() {
         <button
           type="button"
           autoFocus
-          onClick={() => selectRegion(activeRegion.code)}
+          onClick={closeRegionModal}
           aria-label="Close store selector"
           className="absolute top-4 right-4 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full text-charcoal/70 transition-colors hover:bg-beige/60 hover:text-burgundy"
         >
