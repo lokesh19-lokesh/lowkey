@@ -14,7 +14,7 @@ import {
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { HERO_SLIDES, HeroSlide } from "./heroSlides";
 
-const AUTOPLAY_INTERVAL_MS = 6200;
+const AUTOPLAY_INTERVAL_MS = 4000;
 
 const GOLDEN_PARTICLES = [
   { id: "p1", top: "18%", left: "26%", size: 5, delay: 0.1 },
