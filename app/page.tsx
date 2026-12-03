@@ -1,4 +1,5 @@
 import React from "react";
+import { LogoPreloader } from "@/components/home/LogoPreloader";
 import { HeroSection } from "@/components/home/HeroSection";
 import { CategoryShowcase } from "@/components/home/CategoryShowcase";
 import { BestsellersSection } from "@/components/home/BestsellersSection";
@@ -13,6 +14,7 @@ import { NewsletterSection } from "@/components/NewsletterSection";
 export default function HomePage() {
   return (
     <>
+      <LogoPreloader />
       <HeroSection />
       <CategoryShowcase />
       <BestsellersSection />
