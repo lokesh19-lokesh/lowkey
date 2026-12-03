@@ -80,9 +80,9 @@ export function Header() {
       }`}
       onMouseLeave={handleMegaLeave}
     >
-      <div className="mx-auto flex h-[74px] max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:px-12">
-        {/* Left: Mobile Trigger + Primary Desktop Navigation */}
-        <div className="flex items-center gap-6">
+      <div className="mx-auto flex h-[78px] max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-8 lg:px-12">
+        {/* Left: Mobile Trigger + LOWKEY Brand Mark */}
+        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
           <button
             type="button"
             onClick={() => setMobileOpenPath(pathname)}
@@ -94,75 +94,75 @@ export function Header() {
             <Menu className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
           </button>
 
-          <nav aria-label="Primary" className="hidden lg:flex items-center gap-7">
-            {NAV_LINKS.map((item) => {
-              const isActive =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
-              if (item.hasMega) {
-                return (
-                  <div
-                    key={item.href}
-                    className="relative"
-                    onMouseEnter={handleMegaEnter}
-                  >
-                    <Link
-                      href={item.href}
-                      aria-expanded={megaOpen}
-                      className={`inline-flex items-center gap-1 py-2 text-xs font-medium tracking-[0.16em] uppercase transition-colors ${
-                        isActive || megaOpen
-                          ? "text-burgundy"
-                          : "text-charcoal/85 hover:text-burgundy"
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      <ChevronDown
-                        className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                          megaOpen ? "rotate-180" : ""
-                        }`}
-                        strokeWidth={1.5}
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </div>
-                );
-              }
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`relative py-2 text-xs font-medium tracking-[0.16em] uppercase transition-colors ${
-                    isActive
-                      ? "text-burgundy after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1px] after:bg-burgundy"
-                      : "text-charcoal/85 hover:text-burgundy"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+          <Link
+            href="/"
+            aria-label="LOWKEY Home"
+            className="flex items-center py-1 transition-opacity hover:opacity-85"
+          >
+            <Image
+              src="/images/lowkey-logo-burgundy.png"
+              alt="LOWKEY"
+              width={132}
+              height={44}
+              priority
+              className="h-8 sm:h-9 lg:h-10 w-auto object-contain"
+            />
+          </Link>
         </div>
 
-        {/* Center: LOWKEY Brand Mark */}
-        <Link
-          href="/"
-          aria-label="LOWKEY Home"
-          className="flex items-center justify-center py-1 transition-opacity hover:opacity-85"
-        >
-          <Image
-            src="/images/lowkey-logo-burgundy.png"
-            alt="LOWKEY"
-            width={168}
-            height={52}
-            priority
-            className="h-7 sm:h-8 w-auto object-contain"
-          />
-        </Link>
+        {/* Center: Primary Desktop Navigation */}
+        <nav aria-label="Primary" className="hidden lg:flex items-center justify-center gap-7">
+          {NAV_LINKS.map((item) => {
+            const isActive =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(item.href);
+            if (item.hasMega) {
+              return (
+                <div
+                  key={item.href}
+                  className="relative"
+                  onMouseEnter={handleMegaEnter}
+                >
+                  <Link
+                    href={item.href}
+                    aria-expanded={megaOpen}
+                    className={`inline-flex items-center gap-1 py-2 text-xs font-medium tracking-[0.16em] uppercase transition-colors ${
+                      isActive || megaOpen
+                        ? "text-burgundy"
+                        : "text-charcoal/85 hover:text-burgundy"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                        megaOpen ? "rotate-180" : ""
+                      }`}
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
+              );
+            }
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`relative py-2 text-xs font-medium tracking-[0.16em] uppercase transition-colors ${
+                  isActive
+                    ? "text-burgundy after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1px] after:bg-burgundy"
+                    : "text-charcoal/85 hover:text-burgundy"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
 
         {/* Right: Search, Wishlist, Shopping Bag */}
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
           <button
             type="button"
             onClick={openSearch}
