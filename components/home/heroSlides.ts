@@ -48,7 +48,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     ctaLabel: "EXPLORE SKINCARE",
     ctaHref: "/skincare",
     productSlug: "silk-amino-purifying-wash",
-    productImage: "/images/hero/slide-skincare-bottle.png",
+    productImage: "/images/hero/slide-skincare-bottle-branded.png",
     productAlt:
       "LOWKEY Silk Amino Purifying Face Wash bottle surrounded by aloe vera and fresh water droplets",
     theme: "dark",
@@ -124,7 +124,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     ctaLabel: "DISCOVER SERUMS",
     ctaHref: "/shop?category=vitamin-c-serum",
     productSlug: "aurelia-vitamin-c-elixir",
-    productImage: "/images/hero/slide-vitaminc-serum.png",
+    productImage: "/images/hero/slide-vitaminc-serum-branded.png",
     productAlt:
       "LOWKEY Aurelia Vitamin C glass dropper serum bottle surrounded by fresh orange slices and citrus leaves",
     theme: "light",
@@ -190,7 +190,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     ctaLabel: "EXPLORE BEAUTY",
     ctaHref: "/beauty",
     productSlug: "velvet-ceramide-barrier-cream",
-    productImage: "/images/hero/slide-beauty-jar.png",
+    productImage: "/images/hero/slide-beauty-jar-branded.png",
     productAlt:
       "LOWKEY frosted champagne luxury moisturizer jar surrounded by silk flower petals and whipped cream texture",
     theme: "dark",
@@ -256,7 +256,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     ctaLabel: "EXPLORE WELLNESS",
     ctaHref: "/healthcare",
     productSlug: "nocturne-adaptogen-collagen-jar",
-    productImage: "/images/hero/slide-wellness-jar.png",
+    productImage: "/images/hero/slide-wellness-jar-branded.png",
     productAlt:
       "LOWKEY Nocturne ceramic apothecary wellness jar surrounded by botanical leaves and pure droplets",
     theme: "light",
