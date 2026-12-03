@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --burgundy: #500c1b;
+  --burgundy-dark: #3a0712;
+  --champagne: #f6e8cc;
+  --ivory: #faf7f1;
+  --beige: #e8ddce;
+  --charcoal: #242020;
+}
+
+@theme inline {
+  --color-burgundy: #500c1b;
+  --color-burgundy-dark: #3a0712;
+  --color-champagne: #f6e8cc;
+  --color-ivory: #faf7f1;
+  --color-beige: #e8ddce;
+  --color-charcoal: #242020;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ivory);
+  color: var(--charcoal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #500c1b;
+  color: #f6e8cc;
+}
+
+/* Accessible focus outlines */
+:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #500c1b;
+  outline-offset: 3px;
+}
+
+.dark-surface :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #f6e8cc;
+  outline-offset: 3px;
+}
+
+/* Skip link & visually hidden utilities (Modern Web Guidance) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: #500c1b;
+  color: #f6e8cc;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Native <dialog> scroll containment & backdrop (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(36, 32, 32, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+/* Post-interaction form validation (Modern Web Guidance) */
+.luxury-field:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #9e1b32 !important;
+}
+
+.luxury-field:is(:user-invalid, .user-invalid-fallback) + .luxury-error-msg {
+  display: flex;
+}
+
+.luxury-field:user-valid {
+  border-color: #3f6b4b;
+}
+
+.luxury-error-msg {
+  display: none;
+}
+
+/* Subtle custom scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
