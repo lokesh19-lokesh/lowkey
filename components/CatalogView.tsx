@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { CATEGORIES, CategorySlug } from "@/data/categories";
@@ -32,24 +32,17 @@ export function CatalogView({
   const urlSort = searchParams.get("sort") as SortOption | null;
   const urlQ = searchParams.get("q") ?? "";
 
-  const [selectedCategory, setSelectedCategory] = useState<
-    CategorySlug | "all"
-  >(urlCat || initialCategory);
-  const [sortBy, setSortBy] = useState<SortOption>(urlSort || "featured");
-  const [searchQuery, setSearchQuery] = useState(urlQ);
+  const [localCategory, setLocalCategory] = useState<CategorySlug | "all">(
+    initialCategory
+  );
+  const [localSort, setLocalSort] = useState<SortOption | null>(null);
+  const [localQuery, setLocalQuery] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (urlCat) setSelectedCategory(urlCat);
-    else if (!lockToPillar) setSelectedCategory(initialCategory);
-  }, [urlCat, initialCategory, lockToPillar]);
-
-  useEffect(() => {
-    if (urlSort) setSortBy(urlSort);
-  }, [urlSort]);
-
-  useEffect(() => {
-    setSearchQuery(urlQ);
-  }, [urlQ]);
+  const selectedCategory = lockToPillar
+    ? localCategory
+    : urlCat || initialCategory;
+  const sortBy = localSort ?? urlSort ?? "featured";
+  const searchQuery = localQuery ?? urlQ;
 
   const filterChips = useMemo(() => {
     if (allowedCategories) {
@@ -85,35 +78,41 @@ export function CatalogView({
         sorted.sort((a, b) => b.price - a.price);
         break;
       case "top-rated":
-        sorted.sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount);
+        sorted.sort(
+          (a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount
+        );
         break;
       case "newest":
         sorted.sort(
-          (a, b) => Number(Boolean(b.isNewArrival)) - Number(Boolean(a.isNewArrival))
+          (a, b) =>
+            Number(Boolean(b.isNewArrival)) - Number(Boolean(a.isNewArrival))
         );
         break;
       default:
         sorted.sort(
-          (a, b) => Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured))
+          (a, b) =>
+            Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured))
         );
     }
     return sorted;
   }, [selectedCategory, lockToPillar, searchQuery, sortBy]);
 
   const handleCategorySelect = (slug: CategorySlug | "all") => {
-    setSelectedCategory(slug);
-    if (!lockToPillar) {
-      const params = new URLSearchParams(searchParams.toString());
-      if (slug === "all") params.delete("category");
-      else params.set("category", slug);
-      router.replace(`/shop?${params.toString()}`, { scroll: false });
+    if (lockToPillar) {
+      setLocalCategory(slug);
+      return;
     }
+    const params = new URLSearchParams(searchParams.toString());
+    if (slug === "all") params.delete("category");
+    else params.set("category", slug);
+    const qs = params.toString();
+    router.replace(qs ? `/shop?${qs}` : "/shop", { scroll: false });
   };
 
   const resetFilters = () => {
-    setSelectedCategory("all");
-    setSearchQuery("");
-    setSortBy("featured");
+    setLocalCategory("all");
+    setLocalQuery("");
+    setLocalSort("featured");
     if (!lockToPillar) {
       router.replace("/shop", { scroll: false });
     }
@@ -139,7 +138,11 @@ export function CatalogView({
                 : "border border-beige bg-ivory text-charcoal hover:border-burgundy hover:text-burgundy"
             }`}
           >
-            All ({lockToPillar ? PRODUCTS.filter((p) => p.pillar === lockToPillar).length : PRODUCTS.length})
+            All (
+            {lockToPillar
+              ? PRODUCTS.filter((p) => p.pillar === lockToPillar).length
+              : PRODUCTS.length}
+            )
           </button>
 
           {filterChips.map((cat) => {
@@ -177,14 +180,14 @@ export function CatalogView({
               id="catalog-filter-search"
               type="search"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => setLocalQuery(e.target.value)}
               placeholder="Filter by ingredient, benefit, or title..."
               className="h-11 w-full border border-beige bg-ivory pr-9 pl-10 text-sm text-charcoal placeholder:text-charcoal/45 focus:border-burgundy focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => setSearchQuery("")}
+                onClick={() => setLocalQuery("")}
                 aria-label="Clear filter text"
                 className="absolute top-1/2 right-2.5 -translate-y-1/2 p-1 text-charcoal/50 hover:text-burgundy"
               >
@@ -211,7 +214,7 @@ export function CatalogView({
               <select
                 id="catalog-sort"
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
+                onChange={(e) => setLocalSort(e.target.value as SortOption)}
                 className="h-11 border border-beige bg-ivory px-3.5 text-xs font-medium uppercase tracking-[0.14em] text-charcoal focus:border-burgundy focus:outline-none"
               >
                 <option value="featured">Sort: Atelier Featured</option>

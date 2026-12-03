@@ -1,5 +1,5 @@
 {
-  "name": "lowkey-scaffold",
+  "name": "lowkey",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,6 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
     "framer-motion": "^14.14.0",
     "gsap": "^3.15.1",
     "lucide-react": "^1.87.0",

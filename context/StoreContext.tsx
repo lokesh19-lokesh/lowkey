@@ -7,6 +7,7 @@ import React, {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { Product, PRODUCTS } from "@/data/products";
 
@@ -20,6 +21,12 @@ export interface CartItem {
   variantLabel: string;
   price: number;
   quantity: number;
+}
+
+interface PersistedState {
+  cart: CartItem[];
+  wishlist: string[];
+  recentlyViewed: string[];
 }
 
 interface StoreContextValue {
@@ -55,68 +62,80 @@ const CART_KEY = "lowkey_cart_v1";
 const WISHLIST_KEY = "lowkey_wishlist_v1";
 const RECENT_KEY = "lowkey_recent_v1";
 
+const SERVER_SNAPSHOT: PersistedState = {
+  cart: [],
+  wishlist: [],
+  recentlyViewed: [],
+};
+
+let clientCache: PersistedState | null = null;
+const listeners = new Set<() => void>();
+
+function readStorageArray<T>(key: string): T[] {
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function getClientSnapshot(): PersistedState {
+  if (typeof window === "undefined") return SERVER_SNAPSHOT;
+  if (!clientCache) {
+    clientCache = {
+      cart: readStorageArray<CartItem>(CART_KEY),
+      wishlist: readStorageArray<string>(WISHLIST_KEY),
+      recentlyViewed: readStorageArray<string>(RECENT_KEY),
+    };
+  }
+  return clientCache;
+}
+
+function getServerSnapshot(): PersistedState {
+  return SERVER_SNAPSHOT;
+}
+
+function subscribePersisted(callback: () => void): () => void {
+  listeners.add(callback);
+  return () => listeners.delete(callback);
+}
+
+function updatePersistedState(
+  updater: (prev: PersistedState) => PersistedState
+) {
+  const next = updater(getClientSnapshot());
+  clientCache = next;
+  try {
+    window.localStorage.setItem(CART_KEY, JSON.stringify(next.cart));
+    window.localStorage.setItem(WISHLIST_KEY, JSON.stringify(next.wishlist));
+    window.localStorage.setItem(RECENT_KEY, JSON.stringify(next.recentlyViewed));
+  } catch {
+    // Ignore storage quota errors
+  }
+  listeners.forEach((listener) => listener());
+}
+
+const emptySubscribe = () => () => {};
+
 export function StoreProvider({ children }: { children: React.ReactNode }) {
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [wishlist, setWishlist] = useState<string[]>([]);
-  const [recentlyViewed, setRecentlyViewed] = useState<string[]>([]);
-  const [isHydrated, setIsHydrated] = useState(false);
+  const persisted = useSyncExternalStore(
+    subscribePersisted,
+    getClientSnapshot,
+    getServerSnapshot
+  );
+  const isHydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-
-  useEffect(() => {
-    try {
-      const savedCart = localStorage.getItem(CART_KEY);
-      const savedWishlist = localStorage.getItem(WISHLIST_KEY);
-      const savedRecent = localStorage.getItem(RECENT_KEY);
-
-      if (savedCart) {
-        const parsed = JSON.parse(savedCart);
-        if (Array.isArray(parsed)) setCart(parsed);
-      }
-      if (savedWishlist) {
-        const parsed = JSON.parse(savedWishlist);
-        if (Array.isArray(parsed)) setWishlist(parsed);
-      }
-      if (savedRecent) {
-        const parsed = JSON.parse(savedRecent);
-        if (Array.isArray(parsed)) setRecentlyViewed(parsed);
-      }
-    } catch {
-      // Ignore storage read errors in restricted environments
-    } finally {
-      setIsHydrated(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!isHydrated) return;
-    try {
-      localStorage.setItem(CART_KEY, JSON.stringify(cart));
-    } catch {
-      // Ignore quota errors
-    }
-  }, [cart, isHydrated]);
-
-  useEffect(() => {
-    if (!isHydrated) return;
-    try {
-      localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlist));
-    } catch {
-      // Ignore quota errors
-    }
-  }, [wishlist, isHydrated]);
-
-  useEffect(() => {
-    if (!isHydrated) return;
-    try {
-      localStorage.setItem(RECENT_KEY, JSON.stringify(recentlyViewed));
-    } catch {
-      // Ignore quota errors
-    }
-  }, [recentlyViewed, isHydrated]);
 
   useEffect(() => {
     if (!toastMessage) return;
@@ -134,33 +153,36 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         product.variants.find((v) => v.id === variantId) ?? product.variants[0];
       if (!variant) return;
 
-      setCart((prev) => {
-        const existingIndex = prev.findIndex(
+      updatePersistedState((prev) => {
+        const existingIndex = prev.cart.findIndex(
           (item) =>
             item.productId === product.id && item.variantId === variant.id
         );
         if (existingIndex > -1) {
-          const updated = [...prev];
+          const updated = [...prev.cart];
           updated[existingIndex] = {
             ...updated[existingIndex],
             quantity: updated[existingIndex].quantity + quantity,
           };
-          return updated;
+          return { ...prev, cart: updated };
         }
-        return [
+        return {
           ...prev,
-          {
-            productId: product.id,
-            slug: product.slug,
-            name: product.name,
-            subtitle: product.subtitle,
-            image: product.images[0],
-            variantId: variant.id,
-            variantLabel: variant.label,
-            price: variant.price,
-            quantity,
-          },
-        ];
+          cart: [
+            ...prev.cart,
+            {
+              productId: product.id,
+              slug: product.slug,
+              name: product.name,
+              subtitle: product.subtitle,
+              image: product.images[0],
+              variantId: variant.id,
+              variantLabel: variant.label,
+              price: variant.price,
+              quantity,
+            },
+          ],
+        };
       });
 
       showToast(`${product.name} added to your Atelier Bag`);
@@ -169,11 +191,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   );
 
   const removeFromCart = useCallback((productId: string, variantId: string) => {
-    setCart((prev) =>
-      prev.filter(
+    updatePersistedState((prev) => ({
+      ...prev,
+      cart: prev.cart.filter(
         (item) => !(item.productId === productId && item.variantId === variantId)
-      )
-    );
+      ),
+    }));
   }, []);
 
   const updateQuantity = useCallback(
@@ -182,49 +205,59 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         removeFromCart(productId, variantId);
         return;
       }
-      setCart((prev) =>
-        prev.map((item) =>
+      updatePersistedState((prev) => ({
+        ...prev,
+        cart: prev.cart.map((item) =>
           item.productId === productId && item.variantId === variantId
             ? { ...item, quantity }
             : item
-        )
-      );
+        ),
+      }));
     },
     [removeFromCart]
   );
 
   const clearCart = useCallback(() => {
-    setCart([]);
+    updatePersistedState((prev) => ({ ...prev, cart: [] }));
   }, []);
 
   const toggleWishlist = useCallback(
     (productId: string, productName?: string) => {
-      setWishlist((prev) => {
-        const exists = prev.includes(productId);
-        const label =
-          productName ??
-          PRODUCTS.find((p) => p.id === productId)?.name ??
-          "Formulation";
-        if (exists) {
-          showToast(`${label} removed from Saved Rituals`);
-          return prev.filter((id) => id !== productId);
-        }
-        showToast(`${label} saved to Wishlist`);
-        return [productId, ...prev];
-      });
+      const exists = getClientSnapshot().wishlist.includes(productId);
+      const label =
+        productName ??
+        PRODUCTS.find((p) => p.id === productId)?.name ??
+        "Formulation";
+
+      updatePersistedState((prev) => ({
+        ...prev,
+        wishlist: exists
+          ? prev.wishlist.filter((id) => id !== productId)
+          : [productId, ...prev.wishlist],
+      }));
+
+      showToast(
+        exists
+          ? `${label} removed from Saved Rituals`
+          : `${label} saved to Wishlist`
+      );
     },
     [showToast]
   );
 
   const isWishlisted = useCallback(
-    (productId: string) => wishlist.includes(productId),
-    [wishlist]
+    (productId: string) => persisted.wishlist.includes(productId),
+    [persisted.wishlist]
   );
 
   const recordView = useCallback((productId: string) => {
-    setRecentlyViewed((prev) => {
-      const filtered = prev.filter((id) => id !== productId);
-      return [productId, ...filtered].slice(0, 6);
+    updatePersistedState((prev) => {
+      if (prev.recentlyViewed[0] === productId) return prev;
+      const filtered = prev.recentlyViewed.filter((id) => id !== productId);
+      return {
+        ...prev,
+        recentlyViewed: [productId, ...filtered].slice(0, 6),
+      };
     });
   }, []);
 
@@ -244,20 +277,21 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const dismissToast = useCallback(() => setToastMessage(null), []);
 
   const cartCount = useMemo(
-    () => cart.reduce((sum, item) => sum + item.quantity, 0),
-    [cart]
+    () => persisted.cart.reduce((sum, item) => sum + item.quantity, 0),
+    [persisted.cart]
   );
 
   const cartSubtotal = useMemo(
-    () => cart.reduce((sum, item) => sum + item.price * item.quantity, 0),
-    [cart]
+    () =>
+      persisted.cart.reduce((sum, item) => sum + item.price * item.quantity, 0),
+    [persisted.cart]
   );
 
   const value = useMemo<StoreContextValue>(
     () => ({
-      cart,
-      wishlist,
-      recentlyViewed,
+      cart: persisted.cart,
+      wishlist: persisted.wishlist,
+      recentlyViewed: persisted.recentlyViewed,
       isHydrated,
       cartCount,
       cartSubtotal,
@@ -281,9 +315,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       dismissToast,
     }),
     [
-      cart,
-      wishlist,
-      recentlyViewed,
+      persisted.cart,
+      persisted.wishlist,
+      persisted.recentlyViewed,
       isHydrated,
       cartCount,
       cartSubtotal,

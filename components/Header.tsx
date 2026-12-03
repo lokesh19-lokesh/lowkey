@@ -33,9 +33,12 @@ export function Header() {
   const { cartCount, wishlist, isHydrated, openCartDrawer, openSearch } =
     useStore();
 
-  const [megaOpen, setMegaOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [megaOpenPath, setMegaOpenPath] = useState<string | null>(null);
+  const [mobileOpenPath, setMobileOpenPath] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+
+  const megaOpen = megaOpenPath === pathname;
+  const mobileOpen = mobileOpenPath === pathname;
 
   const mobileDialogRef = useRef<HTMLDialogElement>(null);
   const megaTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -46,11 +49,6 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    setMegaOpen(false);
-    setMobileOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     const dialog = mobileDialogRef.current;
@@ -64,11 +62,11 @@ export function Header() {
 
   const handleMegaEnter = () => {
     if (megaTimeoutRef.current) clearTimeout(megaTimeoutRef.current);
-    setMegaOpen(true);
+    setMegaOpenPath(pathname);
   };
 
   const handleMegaLeave = () => {
-    megaTimeoutRef.current = setTimeout(() => setMegaOpen(false), 160);
+    megaTimeoutRef.current = setTimeout(() => setMegaOpenPath(null), 160);
   };
 
   const spotlightProduct = PRODUCTS[0];
@@ -87,7 +85,7 @@ export function Header() {
         <div className="flex items-center gap-6">
           <button
             type="button"
-            onClick={() => setMobileOpen(true)}
+            onClick={() => setMobileOpenPath(pathname)}
             aria-label="Open navigation menu"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
@@ -196,7 +194,7 @@ export function Header() {
           >
             <ShoppingBag className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             <span className="hidden sm:inline">Bag</span>
-            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-burgundy/10 px-1 text-[10px] font-semibold text-burgundy group-hover:bg-champagne group-hover:text-burgundy">
+            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-burgundy/10 px-1 text-[10px] font-semibold text-burgundy">
               {isHydrated ? cartCount : 0}
             </span>
           </button>
@@ -235,7 +233,7 @@ export function Header() {
                       <li key={link.href}>
                         <Link
                           href={link.href}
-                          onClick={() => setMegaOpen(false)}
+                          onClick={() => setMegaOpenPath(null)}
                           className="group block py-0.5"
                         >
                           <span className="font-serif text-lg text-charcoal transition-colors group-hover:text-burgundy">
@@ -258,7 +256,7 @@ export function Header() {
                 </p>
                 <Link
                   href={`/product/${spotlightProduct.slug}`}
-                  onClick={() => setMegaOpen(false)}
+                  onClick={() => setMegaOpenPath(null)}
                   className="group flex items-center gap-5 rounded-sm bg-beige/40 p-4 transition-colors hover:bg-beige/70"
                 >
                   <div className="relative h-28 w-22 shrink-0 overflow-hidden bg-ivory">
@@ -298,9 +296,9 @@ export function Header() {
         ref={mobileDialogRef}
         id="mobile-nav-drawer"
         aria-label="Mobile navigation"
-        onClose={() => setMobileOpen(false)}
+        onClose={() => setMobileOpenPath(null)}
         onClick={(e) => {
-          if (e.target === mobileDialogRef.current) setMobileOpen(false);
+          if (e.target === mobileDialogRef.current) setMobileOpenPath(null);
         }}
         className="m-0 h-dvh max-h-none w-[min(22rem,88vw)] max-w-none border-0 bg-ivory p-0 text-charcoal shadow-2xl"
       >
@@ -317,7 +315,7 @@ export function Header() {
               <button
                 type="button"
                 autoFocus
-                onClick={() => setMobileOpen(false)}
+                onClick={() => setMobileOpenPath(null)}
                 aria-label="Close navigation menu"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full text-charcoal hover:bg-beige/70"
               >
@@ -331,7 +329,7 @@ export function Header() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      onClick={() => setMobileOpen(false)}
+                      onClick={() => setMobileOpenPath(null)}
                       className="flex items-center justify-between border-b border-beige/60 py-3.5 font-serif text-2xl text-charcoal transition-colors hover:text-burgundy"
                     >
                       <span>{item.label}</span>
@@ -361,7 +359,7 @@ export function Header() {
                     <Link
                       key={cat.href}
                       href={cat.href}
-                      onClick={() => setMobileOpen(false)}
+                      onClick={() => setMobileOpenPath(null)}
                       className="border border-beige bg-beige/30 px-3 py-1.5 text-xs tracking-wide text-charcoal hover:border-burgundy hover:text-burgundy"
                     >
                       {cat.label}
@@ -376,14 +374,14 @@ export function Header() {
             <div className="flex items-center justify-between text-xs uppercase tracking-[0.14em]">
               <Link
                 href="/wishlist"
-                onClick={() => setMobileOpen(false)}
+                onClick={() => setMobileOpenPath(null)}
                 className="text-charcoal hover:text-burgundy"
               >
                 Wishlist ({isHydrated ? wishlist.length : 0})
               </Link>
               <Link
                 href="/cart"
-                onClick={() => setMobileOpen(false)}
+                onClick={() => setMobileOpenPath(null)}
                 className="text-burgundy font-medium"
               >
                 Atelier Bag ({isHydrated ? cartCount : 0})
