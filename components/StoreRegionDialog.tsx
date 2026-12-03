@@ -22,9 +22,14 @@ interface StoreRegion {
   currency: string;
   domain: string;
   city: string;
-  /** Pin coordinates on 520x300 world map viewBox */
+  /** Pin coordinates (lat/lon projected to 540x280 viewBox) */
   pinX: number;
   pinY: number;
+  /** Spotlight lens center on 540x280 viewBox */
+  focusX: number;
+  focusY: number;
+  /** Country / region silhouette path in 540x280 viewBox */
+  silhouettePath: string;
 }
 
 const STORE_REGIONS: StoreRegion[] = [
@@ -35,8 +40,12 @@ const STORE_REGIONS: StoreRegion[] = [
     currency: "INR ₹",
     domain: "lowkey-maison.in",
     city: "Bengaluru Atelier",
-    pinX: 368,
-    pinY: 148,
+    pinX: 373.7,
+    pinY: 136.6,
+    focusX: 378,
+    focusY: 121,
+    silhouettePath:
+      "M368.6,95.9 L374.0,98.1 L376.4,103.2 L378.6,107.2 L382.1,110.9 L388.9,111.6 L389.9,113.0 L391.3,114.0 L393.6,111.3 L397.9,109.2 L401.7,110.8 L399.3,113.0 L397.7,116.9 L395.7,119.8 L394.7,118.3 L392.9,115.7 L391.1,115.0 L389.7,117.4 L390.0,121.5 L387.0,123.2 L384.6,125.8 L380.3,130.6 L377.6,136.6 L376.9,141.2 L373.6,145.0 L371.7,141.9 L369.7,136.8 L368.1,132.3 L366.9,126.1 L366.6,121.9 L363.6,123.2 L361.4,120.7 L360.7,118.1 L364.0,116.6 L364.3,112.8 L368.3,107.7 L369.7,103.4 L368.4,100.0 Z",
   },
   {
     code: "US",
@@ -45,8 +54,12 @@ const STORE_REGIONS: StoreRegion[] = [
     currency: "USD $",
     domain: "lowkey-maison.com",
     city: "New York Salon",
-    pinX: 122,
-    pinY: 112,
+    pinX: 157.1,
+    pinY: 89.2,
+    focusX: 128,
+    focusY: 94,
+    silhouettePath:
+      "M84.7,76.0 L95.7,75.0 L114.3,75.0 L127.1,75.0 L135.7,76.7 L144.3,80.1 L154.3,83.6 L162.9,81.9 L167.1,78.4 L167.1,81.9 L162.9,87.0 L157.1,89.6 L154.3,97.2 L147.1,105.8 L148.3,115.7 L145.0,111.8 L141.4,107.5 L134.3,108.9 L124.0,114.3 L120.0,109.2 L110.7,104.4 L99.3,103.2 L95.6,103.2 L90.7,99.8 L88.0,94.2 L85.4,87.0 Z",
   },
   {
     code: "EU",
@@ -55,8 +68,12 @@ const STORE_REGIONS: StoreRegion[] = [
     currency: "EUR €",
     domain: "eu.lowkey-maison.com",
     city: "Paris Flagship",
-    pinX: 256,
-    pinY: 96,
+    pinX: 266.2,
+    pinY: 75.3,
+    focusX: 271,
+    focusY: 79,
+    silhouettePath:
+      "M250.0,95.5 L250.0,85.3 L260.0,85.3 L256.4,76.2 L265.7,71.6 L275.0,66.5 L282.9,66.5 L290.0,66.5 L294.3,69.9 L294.3,76.7 L288.6,80.1 L282.9,81.9 L280.0,87.0 L275.7,83.6 L267.9,85.3 L260.0,95.5 Z",
   },
   {
     code: "UK",
@@ -65,8 +82,12 @@ const STORE_REGIONS: StoreRegion[] = [
     currency: "GBP £",
     domain: "uk.lowkey-maison.com",
     city: "London Atelier",
-    pinX: 244,
-    pinY: 84,
+    pinX: 261.0,
+    pinY: 69.5,
+    focusX: 260,
+    focusY: 67,
+    silhouettePath:
+      "M254.3,73.3 L265.0,71.6 L265.0,68.2 L260.0,59.6 L254.0,59.6 L255.4,66.5 Z",
   },
   {
     code: "CH",
@@ -75,8 +96,12 @@ const STORE_REGIONS: StoreRegion[] = [
     currency: "CHF",
     domain: "ch.lowkey-maison.com",
     city: "Zurich Lab",
-    pinX: 266,
-    pinY: 98,
+    pinX: 277.0,
+    pinY: 78.8,
+    focusX: 275,
+    focusY: 79,
+    silhouettePath:
+      "M271.4,79.8 L273.6,77.4 L276.6,77.6 L277.9,79.1 L275.6,80.5 L273.1,80.3 Z",
   },
   {
     code: "AE",
@@ -85,8 +110,12 @@ const STORE_REGIONS: StoreRegion[] = [
     currency: "AED",
     domain: "ae.lowkey-maison.com",
     city: "Dubai Boutique",
-    pinX: 332,
-    pinY: 136,
+    pinX: 341.8,
+    pinY: 115.7,
+    focusX: 340,
+    focusY: 117,
+    silhouettePath:
+      "M336.6,117.6 L340.7,116.9 L343.3,114.3 L343.3,117.4 L341.7,120.0 L338.0,119.5 Z",
   },
   {
     code: "SG",
@@ -95,39 +124,70 @@ const STORE_REGIONS: StoreRegion[] = [
     currency: "SGD S$",
     domain: "sg.lowkey-maison.com",
     city: "Singapore Lounge",
-    pinX: 406,
-    pinY: 174,
+    pinX: 411.2,
+    pinY: 156.5,
+    focusX: 411,
+    focusY: 156,
+    silhouettePath:
+      "M408.2,153.5 L414.2,153.5 L414.2,159.5 L408.2,159.5 Z",
   },
 ];
 
-// Clean dotted world map silhouette grid (48 cols x 22 rows mapped to 520x300)
+// Geographically projected equirectangular dotted world map (86 cols x 41 rows -> 540x280 viewBox)
 const MAP_ROWS = [
-  "................................................",
-  ".....XXXXXX...........XXXX..XXXXXXXXXX..........",
-  "....XXXXXXXXX........XXXXXX.XXXXXXXXXXXXXXX.....",
-  "...XXXXXXXXXXX......XXXXXXXXXXXXXXXXXXXXXXXXX...",
-  "...XXXXXXXXXXX......XXXXXXXXXXXXXXXXXXXXXXXXX...",
-  "....XXXXXXXXX.......XXXXXXXXXXXXXXXXXXXXXXXX....",
-  ".....XXXXXXX.........XXXXXX.XXXXXXXXXXXXXX......",
-  "......XXXXX..........XXXXX..XXXXXXXXXXXXX.......",
-  ".......XXX............XXXXXXXXXXXXXXXXX.........",
-  "........X.............XXXXXXXXXXXXXXXX..........",
-  ".........XX...........XXXXXXXXXXXXXXX...........",
-  "........XXXXX..........XXXXXXXXXXXXX............",
-  ".......XXXXXX...........XXXXXXXXXX..............",
-  ".......XXXXXXX..........XXXXXXXXX...............",
-  "........XXXXXX...........XXXXXXX.......XX.......",
-  "........XXXXX.............XXXXX.......XXXX......",
-  ".........XXXX.............XXXX........XXXX......",
-  ".........XXX...............XX..........XX.......",
-  "..........XX....................................",
-  "................................................",
+  "...........................XXXXXXXXXX.................................................",
+  ".........................XXXXXXXXXXXX...........................XXX...................",
+  "...........XXXXXXXX........XXXXXXXXX........................XXXXXXXXXXXXXXXXXX........",
+  "..XXXXXXXXXXXXXXXXXXXX......XXXXXX............XXXXX....XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.",
+  ".XXXXXXXXXXXXXXXXXXXXXX.....XXXXX...........XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.",
+  ".XXXXXXXXXXXXXXXXXXXXXX......XXX............XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX...",
+  ".XXX....XXXXXXXXXXXXXXXXXXX.................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX....XX....",
+  ".........XXXXXXXXXXXXXXXXXXX............XX..XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.........",
+  "..........XXXXXXXXXXXXXXXXXX............XX.XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.........",
+  "...........XXXXXXXXXXXXXXXXX.............XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX..........",
+  "...........XXXXXXXXXXXXXXX...............XXXXXXXX...XXXXXXXXXXXXXXXXXXXXXXX...........",
+  "...........XXXXXXXXXXXXXX...............XXX..XXXX.XXXXXXXXXXXXXXXXXXXXXXXX..X.........",
+  "............XXXXXXXXXXXX................XX.....X..XXXXXXXXXXXXXXXXXXXXXX.X..X.........",
+  "............XXXXXXXXXXX.................XXXXX.....XXXXXXXXXXXXXXXXXXXXX....X..........",
+  "..............XXXXXXXX..................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX..............",
+  "..............XXXXXX...................XXXXXXXXXXXXXXX.XXXXXXXXXXXXXXXXX..............",
+  "...............XXX....................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX..............",
+  "................XX..X.XX..............XXXXXXXXXXXXXXXXXXX..XXXXXXXXX..................",
+  ".................XXXX.................XXXXXXXXXXXXXXXXX.....XXX..XXXX.................",
+  "...................XX.................XXXXXXXXXXXXXX.X......XX....XXX...X.............",
+  ".....................X..XX............XXXXXXXXXXXXXXXX......X.....XX....X.............",
+  "......................XXXXXX...........XXXXXXXXXXXXXXX.............X..................",
+  ".......................XXXXXX..............XXXXXXXXXXX.............X..X...............",
+  ".......................XXXXXXX..............XXXXXXXXX................XX...............",
+  "......................XXXXXXXXXX............XXXXXXXX...............X.XX...............",
+  "......................XXXXXXXXXXX...........XXXXXXXX................XX................",
+  ".......................XXXXXXXXXX............XXXXXXX..................................",
+  ".......................XXXXXXXXXX............XXXXXXX......................XX.X........",
+  "........................XXXXXXXXX............XXXXXX..X..................XXXXXX........",
+  "........................XXXXXXXX.............XXXXXX..X.................XXXXXXXX.......",
+  "........................XXXXXXXX.............XXXXX...X................XXXXXXXXX.......",
+  "........................XXXXXXX...............XXXX....................XXXXXXXXX.......",
+  "........................XXXXXX................XXX.....................XXXXXXXXXX......",
+  "........................XXXXX.................XXX.....................XX..XXXXX.......",
+  "........................XXXX................................................XXX......X",
+  "........................XXX.........................................................X.",
+  "........................XXX...........................................................",
+  "........................XX............................................................",
+  "........................XX............................................................",
+  "........................X.............................................................",
+  "......................................................................................",
 ];
 
 function detectVisitorRegion(): RegionCode {
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-    if (tz.includes("Calcutta") || tz.includes("Kolkata") || tz.includes("Asia/Delhi")) return "IN";
+    if (
+      tz.includes("Calcutta") ||
+      tz.includes("Kolkata") ||
+      tz.includes("Asia/Delhi")
+    ) {
+      return "IN";
+    }
     if (tz.includes("Zurich")) return "CH";
     if (tz.includes("London")) return "UK";
     if (tz.includes("Dubai")) return "AE";
@@ -160,20 +220,24 @@ export function StoreRegionDialog() {
     return detectVisitorRegion();
   }, [isHydrated]);
 
-  const [draftCode, setDraftCode] = useState<RegionCode>("IN");
+  const [draftCode, setDraftCode] = useState<RegionCode | null>(null);
 
   // Auto-open on Home page right after LogoPreloader completes if region not yet confirmed
   useEffect(() => {
-    if (!isHydrated || pathname !== "/" || selectedRegion || autoShownRef.current) {
+    if (
+      !isHydrated ||
+      pathname !== "/" ||
+      selectedRegion ||
+      autoShownRef.current
+    ) {
       return;
     }
     const timer = setTimeout(() => {
       autoShownRef.current = true;
-      setDraftCode(detectedCode);
       openRegionModal();
     }, 2000);
     return () => clearTimeout(timer);
-  }, [isHydrated, pathname, selectedRegion, detectedCode, openRegionModal]);
+  }, [isHydrated, pathname, selectedRegion, openRegionModal]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -189,11 +253,21 @@ export function StoreRegionDialog() {
     }
   }, [isRegionModalOpen]);
 
+  const handleClose = () => {
+    setDraftCode(null);
+    closeRegionModal();
+  };
+
+  const handleConfirmRegion = (code: RegionCode) => {
+    setDraftCode(null);
+    selectRegion(code);
+  };
+
+  const activeCode = draftCode ?? selectedRegion ?? detectedCode;
   const detectedRegion =
     STORE_REGIONS.find((r) => r.code === detectedCode) ?? STORE_REGIONS[0];
   const activeRegion =
-    STORE_REGIONS.find((r) => r.code === (selectedRegion ?? draftCode)) ??
-    detectedRegion;
+    STORE_REGIONS.find((r) => r.code === activeCode) ?? detectedRegion;
 
   const mapDots = useMemo(() => {
     const dots: { cx: number; cy: number; key: string }[] = [];
@@ -204,8 +278,8 @@ export function StoreRegionDialog() {
         if (MAP_ROWS[r][c] === "X") {
           dots.push({
             key: `${r}-${c}`,
-            cx: 26 + c * 9.8,
-            cy: 28 + r * 11.8,
+            cx: Number((22 + c * 5.8).toFixed(1)),
+            cy: Number((24 + r * 5.8).toFixed(1)),
           });
         }
       }
@@ -217,7 +291,7 @@ export function StoreRegionDialog() {
     <dialog
       ref={dialogRef}
       aria-labelledby="store-welcome-title"
-      onClose={closeRegionModal}
+      onClose={handleClose}
       onClick={(e) => {
         const dialog = dialogRef.current;
         if (!dialog) return;
@@ -227,16 +301,16 @@ export function StoreRegionDialog() {
           e.clientX > rect.right ||
           e.clientY < rect.top ||
           e.clientY > rect.bottom;
-        if (isOutside) closeRegionModal();
+        if (isOutside) handleClose();
       }}
-      className="m-auto w-[min(56rem,94vw)] max-h-[92dvh] overflow-y-auto rounded-xl border border-beige bg-ivory p-0 text-charcoal shadow-[0_32px_80px_rgba(36,32,32,0.28)]"
+      className="m-auto w-[min(56rem,94vw)] max-h-[92dvh] overflow-y-auto rounded-2xl border border-beige bg-ivory p-0 text-charcoal shadow-[0_32px_80px_rgba(36,32,32,0.28)]"
     >
       <div className="relative flex flex-col">
         {/* Close Button */}
         <button
           type="button"
           autoFocus
-          onClick={closeRegionModal}
+          onClick={handleClose}
           aria-label="Close store selector"
           className="absolute top-4 right-4 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full text-charcoal/70 transition-colors hover:bg-beige/60 hover:text-burgundy"
         >
@@ -285,7 +359,7 @@ export function StoreRegionDialog() {
                 />
                 <select
                   id={selectId}
-                  value={draftCode}
+                  value={activeCode}
                   onChange={(e) => setDraftCode(e.target.value as RegionCode)}
                   className="h-12 w-full appearance-none rounded-lg border border-charcoal/20 bg-ivory pr-10 pl-11 text-sm font-medium text-charcoal transition-colors hover:border-burgundy focus:border-burgundy focus:outline-none"
                 >
@@ -305,7 +379,7 @@ export function StoreRegionDialog() {
             {/* Primary CTA */}
             <button
               type="button"
-              onClick={() => selectRegion(draftCode)}
+              onClick={() => handleConfirmRegion(activeCode)}
               className="mt-3.5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-burgundy px-6 text-xs font-medium uppercase tracking-[0.16em] text-champagne transition-colors hover:bg-burgundy-dark"
             >
               <span>Continue to Store</span>
@@ -323,7 +397,7 @@ export function StoreRegionDialog() {
             <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
               <button
                 type="button"
-                onClick={() => selectRegion(detectedRegion.code)}
+                onClick={() => handleConfirmRegion(detectedRegion.code)}
                 className="inline-flex items-center gap-2 font-medium text-burgundy transition-colors hover:text-burgundy-dark hover:underline underline-offset-4"
               >
                 <span aria-hidden="true">{detectedRegion.flag}</span>
@@ -331,74 +405,106 @@ export function StoreRegionDialog() {
               </button>
 
               <span className="inline-flex items-center gap-1.5 text-charcoal/65">
-                <Globe className="h-3.5 w-3.5 text-burgundy/70" aria-hidden="true" />
+                <Globe
+                  className="h-3.5 w-3.5 text-burgundy/70"
+                  aria-hidden="true"
+                />
                 <span>{activeRegion.domain}</span>
               </span>
             </div>
           </div>
 
-          {/* Right Column: Interactive Dotted World Map */}
-          <div className="relative flex flex-col items-center justify-center border-t border-beige bg-beige/35 px-4 py-6 sm:px-6 md:col-span-6 md:border-t-0 md:border-l">
+          {/* Right Column: Geographically Accurate Dotted World Map + Active Silhouette */}
+          <div className="relative flex flex-col items-center justify-center border-t border-beige bg-beige/30 px-4 py-6 sm:px-6 md:col-span-6 md:border-t-0 md:border-l">
             <svg
-              viewBox="0 0 520 290"
+              viewBox="0 0 540 280"
               role="img"
               aria-label={`LOWKEY global boutique map highlighting ${activeRegion.name}`}
-              className="w-full max-w-[440px] select-none"
+              className="w-full max-w-[460px] select-none"
             >
-              {/* Dotted Continents */}
-              <g fill="#B69F93" fillOpacity="0.45">
+              {/* Dotted World Map */}
+              <g fill="#B9A59B" fillOpacity="0.46">
                 {mapDots.map((d) => (
-                  <circle key={d.key} cx={d.cx} cy={d.cy} r="2.35" />
+                  <circle key={d.key} cx={d.cx} cy={d.cy} r="1.85" />
                 ))}
               </g>
 
-              {/* Subtle Focal Halo around Active Region */}
+              {/* Circular Magnifying Spotlight Halo around Active Region */}
               <circle
-                cx={activeRegion.pinX}
-                cy={activeRegion.pinY}
-                r="34"
+                cx={activeRegion.focusX}
+                cy={activeRegion.focusY}
+                r="38"
                 fill="#500C1B"
-                fillOpacity="0.09"
+                fillOpacity="0.08"
                 stroke="#500C1B"
                 strokeOpacity="0.28"
-                strokeWidth="1"
+                strokeWidth="1.1"
               />
               <circle
-                cx={activeRegion.pinX}
-                cy={activeRegion.pinY}
-                r="17"
-                fill="#500C1B"
-                fillOpacity="0.16"
+                cx={activeRegion.focusX}
+                cy={activeRegion.focusY}
+                r="26"
+                fill="#FAF7F1"
+                fillOpacity="0.65"
               />
 
-              {/* Interactive Store Hub Pins */}
-              {STORE_REGIONS.map((region) => {
-                const isSelected = region.code === activeRegion.code;
-                return (
+              {/* Highlighted Active Country / Region Silhouette */}
+              <path
+                d={activeRegion.silhouettePath}
+                fill="#500C1B"
+                fillOpacity="0.92"
+                stroke="#FAF7F1"
+                strokeWidth="0.9"
+                strokeLinejoin="round"
+              />
+
+              {/* Secondary Global Atelier Markers (Compact dots to avoid crowding Europe) */}
+              {STORE_REGIONS.filter((r) => r.code !== activeRegion.code).map(
+                (region) => (
                   <g
                     key={region.code}
                     transform={`translate(${region.pinX}, ${region.pinY})`}
                     onClick={() => setDraftCode(region.code)}
-                    className="cursor-pointer"
+                    className="cursor-pointer transition-transform hover:scale-125"
                   >
                     <title>{`${region.name} — ${region.city}`}</title>
-                    <path
-                      d="M0,-16 C-5.5,-16 -10,-11.5 -10,-6 C-10,1.2 0,11 0,11 C0,11 10,1.2 10,-6 C10,-11.5 5.5,-16 0,-16 Z"
-                      fill={isSelected ? "#500C1B" : "#7B4450"}
-                      transform={isSelected ? "scale(1.18)" : "scale(0.88)"}
+                    <circle
+                      cx="0"
+                      cy="0"
+                      r="5.5"
+                      fill="#500C1B"
+                      fillOpacity="0.14"
                     />
                     <circle
                       cx="0"
-                      cy={isSelected ? -7 : -5.3}
-                      r={isSelected ? 3.2 : 2.3}
-                      fill="#F6E8CC"
+                      cy="0"
+                      r="3.2"
+                      fill="#7B4450"
+                      stroke="#FAF7F1"
+                      strokeWidth="1"
                     />
                   </g>
-                );
-              })}
+                )
+              )}
+
+              {/* Active Selected Boutique Teardrop Pin */}
+              <g
+                transform={`translate(${activeRegion.pinX}, ${activeRegion.pinY})`}
+                className="pointer-events-none"
+              >
+                <title>{`${activeRegion.name} — ${activeRegion.city}`}</title>
+                <path
+                  d="M0,-18 C-6.2,-18 -11,-13.2 -11,-7 C-11,1.2 0,10.5 0,10.5 C0,10.5 11,1.2 11,-7 C11,-13.2 6.2,-18 0,-18 Z"
+                  fill="#3A0712"
+                  stroke="#F6E8CC"
+                  strokeWidth="1.2"
+                  transform="scale(0.95) translate(0, -10.5)"
+                />
+                <circle cx="0" cy="-16.5" r="3" fill="#F6E8CC" />
+              </g>
             </svg>
 
-            <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.18em] text-burgundy/80">
+            <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.18em] text-burgundy/85">
               {activeRegion.flag} {activeRegion.city} · {activeRegion.currency}
             </p>
           </div>
