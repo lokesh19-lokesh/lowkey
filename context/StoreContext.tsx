@@ -23,22 +23,27 @@ export interface CartItem {
   quantity: number;
 }
 
+export type RegionCode = "IN" | "US" | "UK" | "EU" | "CH" | "AE" | "SG";
+
 interface PersistedState {
   cart: CartItem[];
   wishlist: string[];
   recentlyViewed: string[];
+  region: RegionCode | null;
 }
 
 interface StoreContextValue {
   cart: CartItem[];
   wishlist: string[];
   recentlyViewed: string[];
+  selectedRegion: RegionCode | null;
   isHydrated: boolean;
   cartCount: number;
   cartSubtotal: number;
   quickViewProduct: Product | null;
   isCartDrawerOpen: boolean;
   isSearchOpen: boolean;
+  isRegionModalOpen: boolean;
   toastMessage: string | null;
   addToCart: (product: Product, variantId?: string, quantity?: number) => void;
   removeFromCart: (productId: string, variantId: string) => void;
@@ -53,6 +58,9 @@ interface StoreContextValue {
   closeCartDrawer: () => void;
   openSearch: () => void;
   closeSearch: () => void;
+  openRegionModal: () => void;
+  closeRegionModal: () => void;
+  selectRegion: (code: RegionCode) => void;
   dismissToast: () => void;
 }
 
@@ -61,11 +69,13 @@ const StoreContext = createContext<StoreContextValue | undefined>(undefined);
 const CART_KEY = "lowkey_cart_v1";
 const WISHLIST_KEY = "lowkey_wishlist_v1";
 const RECENT_KEY = "lowkey_recent_v1";
+const REGION_KEY = "lowkey_store_region_v1";
 
 const SERVER_SNAPSHOT: PersistedState = {
   cart: [],
   wishlist: [],
   recentlyViewed: [],
+  region: null,
 };
 
 let clientCache: PersistedState | null = null;
@@ -82,6 +92,26 @@ function readStorageArray<T>(key: string): T[] {
   }
 }
 
+function readStorageRegion(): RegionCode | null {
+  try {
+    const raw = window.localStorage.getItem(REGION_KEY);
+    if (
+      raw === "IN" ||
+      raw === "US" ||
+      raw === "UK" ||
+      raw === "EU" ||
+      raw === "CH" ||
+      raw === "AE" ||
+      raw === "SG"
+    ) {
+      return raw;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 function getClientSnapshot(): PersistedState {
   if (typeof window === "undefined") return SERVER_SNAPSHOT;
   if (!clientCache) {
@@ -89,6 +119,7 @@ function getClientSnapshot(): PersistedState {
       cart: readStorageArray<CartItem>(CART_KEY),
       wishlist: readStorageArray<string>(WISHLIST_KEY),
       recentlyViewed: readStorageArray<string>(RECENT_KEY),
+      region: readStorageRegion(),
     };
   }
   return clientCache;
@@ -112,6 +143,9 @@ function updatePersistedState(
     window.localStorage.setItem(CART_KEY, JSON.stringify(next.cart));
     window.localStorage.setItem(WISHLIST_KEY, JSON.stringify(next.wishlist));
     window.localStorage.setItem(RECENT_KEY, JSON.stringify(next.recentlyViewed));
+    if (next.region) {
+      window.localStorage.setItem(REGION_KEY, next.region);
+    }
   } catch {
     // Ignore storage quota errors
   }
@@ -135,6 +169,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isRegionModalOpen, setIsRegionModalOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -274,6 +309,18 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const closeCartDrawer = useCallback(() => setIsCartDrawerOpen(false), []);
   const openSearch = useCallback(() => setIsSearchOpen(true), []);
   const closeSearch = useCallback(() => setIsSearchOpen(false), []);
+  const openRegionModal = useCallback(() => setIsRegionModalOpen(true), []);
+  const closeRegionModal = useCallback(() => setIsRegionModalOpen(false), []);
+
+  const selectRegion = useCallback(
+    (code: RegionCode) => {
+      updatePersistedState((prev) => ({ ...prev, region: code }));
+      setIsRegionModalOpen(false);
+      showToast(`Storefront updated to ${code} Atelier`);
+    },
+    [showToast]
+  );
+
   const dismissToast = useCallback(() => setToastMessage(null), []);
 
   const cartCount = useMemo(
@@ -292,12 +339,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       cart: persisted.cart,
       wishlist: persisted.wishlist,
       recentlyViewed: persisted.recentlyViewed,
+      selectedRegion: persisted.region,
       isHydrated,
       cartCount,
       cartSubtotal,
       quickViewProduct,
       isCartDrawerOpen,
       isSearchOpen,
+      isRegionModalOpen,
       toastMessage,
       addToCart,
       removeFromCart,
@@ -312,18 +361,23 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       closeCartDrawer,
       openSearch,
       closeSearch,
+      openRegionModal,
+      closeRegionModal,
+      selectRegion,
       dismissToast,
     }),
     [
       persisted.cart,
       persisted.wishlist,
       persisted.recentlyViewed,
+      persisted.region,
       isHydrated,
       cartCount,
       cartSubtotal,
       quickViewProduct,
       isCartDrawerOpen,
       isSearchOpen,
+      isRegionModalOpen,
       toastMessage,
       addToCart,
       removeFromCart,
@@ -338,6 +392,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       closeCartDrawer,
       openSearch,
       closeSearch,
+      openRegionModal,
+      closeRegionModal,
+      selectRegion,
       dismissToast,
     ]
   );

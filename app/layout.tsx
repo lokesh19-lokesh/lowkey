@@ -9,6 +9,7 @@ import { QuickViewDialog } from "@/components/QuickViewDialog";
 import { SearchDialog } from "@/components/SearchDialog";
 import { CartDrawer } from "@/components/CartDrawer";
 import { ToastBanner } from "@/components/ToastBanner";
+import { StoreRegionDialog } from "@/components/StoreRegionDialog";
 
 const cormorant = localFont({
   src: [
@@ -122,6 +123,7 @@ export default function RootLayout({
           <QuickViewDialog />
           <SearchDialog />
           <CartDrawer />
+          <StoreRegionDialog />
           <ToastBanner />
         </StoreProvider>
       </body>
