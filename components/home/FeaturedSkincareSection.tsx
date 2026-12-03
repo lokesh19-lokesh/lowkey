@@ -67,7 +67,7 @@ export function FeaturedSkincareSection() {
               href="/product/complete-atelier-barrier-ritual"
               className="inline-flex h-12 items-center gap-2.5 bg-burgundy px-8 text-xs font-medium uppercase tracking-[0.18em] text-champagne transition-colors hover:bg-burgundy-dark"
             >
-              <span>Shop the Trio ($275)</span>
+              <span>Shop the Trio (₹6,450)</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link

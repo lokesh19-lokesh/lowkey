@@ -1,5 +1,5 @@
 export const ANNOUNCEMENTS = [
-  "Complimentary Atelier Gift Wrapping & Express Shipping on orders over $150",
+  "Complimentary Atelier Gift Wrapping & Express Shipping on orders over ₹4,999",
   "New Release: Aurelia 15% Vitamin C Elixir — Clinical Radiance in UV Burgundy Glass",
   "Dermatologist Formulated · Vegan · Cruelty-Free · Cold-Processed Botanicals",
 ];

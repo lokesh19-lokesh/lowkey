@@ -13,7 +13,7 @@ import {
   Sparkles,
   Star,
 } from "lucide-react";
-import { Product, PRODUCTS } from "@/data/products";
+import { Product, PRODUCTS, formatINR } from "@/data/products";
 import { useStore } from "@/context/StoreContext";
 import { ProductCard } from "./ProductCard";
 import { RecentlyViewedSection } from "./RecentlyViewedSection";
@@ -165,11 +165,11 @@ export function ProductDetailClient({ product }: { product: Product }) {
 
               <div className="mt-5 flex items-baseline gap-3 border-b border-beige pb-6">
                 <span className="font-serif text-3xl text-burgundy">
-                  ${activeVariant?.price ?? product.price}
+                  {formatINR(activeVariant?.price ?? product.price)}
                 </span>
                 {product.compareAtPrice && (
                   <span className="text-sm text-charcoal/45 line-through">
-                    ${product.compareAtPrice}
+                    {formatINR(product.compareAtPrice)}
                   </span>
                 )}
                 <span className="ml-auto text-xs text-charcoal/60">
@@ -249,8 +249,8 @@ export function ProductDetailClient({ product }: { product: Product }) {
                   }}
                   className="flex-1 min-w-[200px] h-13 bg-burgundy px-8 text-xs font-medium uppercase tracking-[0.18em] text-champagne transition-colors hover:bg-burgundy-dark"
                 >
-                  Add to Atelier Bag — $
-                  {(activeVariant?.price ?? product.price) * quantity}
+                  Add to Atelier Bag —{" "}
+                  {formatINR((activeVariant?.price ?? product.price) * quantity)}
                 </button>
 
                 <button
@@ -290,7 +290,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                     strokeWidth={1.5}
                     aria-hidden="true"
                   />
-                  <span>Complimentary express shipping over $150</span>
+                  <span>Complimentary express shipping over ₹4,999</span>
                 </div>
               </div>
 

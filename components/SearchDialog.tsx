@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Search, X } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
-import { PRODUCTS } from "@/data/products";
+import { PRODUCTS, formatINR } from "@/data/products";
 
 const TRENDING_QUERIES = [
   "Vitamin C",
@@ -164,7 +164,7 @@ export function SearchDialog() {
                         {product.name}
                       </h2>
                       <p className="mt-0.5 text-xs font-medium text-charcoal/80">
-                        ${product.price}
+                        {formatINR(product.price)}
                       </p>
                     </div>
                   </Link>

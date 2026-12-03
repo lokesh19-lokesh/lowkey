@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Heart, Minus, Plus, X } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
-import { Product } from "@/data/products";
+import { Product, formatINR } from "@/data/products";
 
 function QuickViewContent({
   product,
@@ -70,11 +70,11 @@ function QuickViewContent({
 
           <div className="mt-4 flex items-baseline gap-3">
             <span className="font-serif text-2xl text-burgundy">
-              ${activeVariant?.price ?? product.price}
+              {formatINR(activeVariant?.price ?? product.price)}
             </span>
             {product.compareAtPrice && (
               <span className="text-sm text-charcoal/45 line-through">
-                ${product.compareAtPrice}
+                {formatINR(product.compareAtPrice)}
               </span>
             )}
           </div>

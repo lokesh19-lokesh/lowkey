@@ -1,5 +1,13 @@
 import { CategorySlug } from "./categories";
 
+export function formatINR(amount: number): string {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
 export interface ProductVariant {
   id: string;
   label: string;
@@ -54,27 +62,27 @@ export const PRODUCTS: Product[] = [
     category: "vitamin-c-serum",
     categories: ["vitamin-c-serum", "skincare"],
     pillar: "skincare",
-    price: 128,
-    compareAtPrice: 145,
+    price: 2450,
+    compareAtPrice: 2890,
     rating: 4.9,
     reviewCount: 248,
     badge: "Bestseller",
     isBestseller: true,
     isFeatured: true,
     images: [
-      "/images/product-vitamin-c.jpg",
-      "/images/collection-skincare.jpg",
+      "/images/products/bestseller-vitc-dropper.jpg",
+      "/images/products/bestseller-serum-pump.jpg",
       "/images/cat-healthcare.jpg",
     ],
     variants: [
-      { id: "30ml", label: "30 ml / 1.0 fl oz", detail: "UV Burgundy Dropper", price: 128 },
-      { id: "50ml", label: "50 ml / 1.7 fl oz", detail: "Atelier Reserve", price: 178 },
-      { id: "15ml", label: "15 ml / 0.5 fl oz", detail: "Travel Vial", price: 72 },
+      { id: "30ml", label: "30 ml / 1.0 fl oz", detail: "UV Amber Dropper", price: 2450 },
+      { id: "50ml", label: "50 ml / 1.7 fl oz", detail: "Atelier Reserve", price: 3490 },
+      { id: "15ml", label: "15 ml / 0.5 fl oz", detail: "Travel Vial", price: 1490 },
     ],
     shortDescription:
-      "A weightless, oxidation-resistant brightening serum calibrated with 15% pure L-ascorbic acid, ferulic ester, and alpine rose stem cells.",
+      "A weightless, oxidation-resistant brightening serum calibrated with 15% pure L-ascorbic acid, hyaluronic acid, and niacinamide.",
     editorialNotes:
-      "Bottled in light-filtering deep burgundy apothecary glass to preserve peak antioxidant potency from first drop to last.",
+      "Bottled in UV-protective amber glass to preserve peak antioxidant potency from first drop to last.",
     keyActives: [
       {
         name: "15% Pure L-Ascorbic Acid",
@@ -82,20 +90,20 @@ export const PRODUCTS: Product[] = [
         benefit: "Visibly fades hyperpigmentation and stimulates pro-collagen synthesis.",
       },
       {
+        name: "Hyaluronic Acid + Niacinamide",
+        concentration: "3.0%",
+        benefit: "Deeply hydrates while visibly refining tone and barrier strength.",
+      },
+      {
         name: "Botanical Ferulic Complex",
         concentration: "1.0%",
         benefit: "Doubles photoprotection and prevents oxidation inside the flacon.",
-      },
-      {
-        name: "Alpine Rose Bio-Peptide",
-        concentration: "2.5%",
-        benefit: "Soothes micro-inflammation for sensitive, reactive complexions.",
       },
     ],
     ritualSteps: [
       "Cleanse with Silk Amino Gel Wash and pat skin lightly damp.",
       "Warm 4–5 drops between fingertips and press gently across face, neck, and décolletage.",
-      "Follow with Velvet Ceramide Barrier Cream and Mineral Veil SPF 50+.",
+      "Follow with Hydrating Face Cream and Mineral Veil SPF 50+.",
     ],
     clinicalMetrics: [
       { stat: "96%", label: "Reported visibly brighter tone within 14 days" },
@@ -103,7 +111,7 @@ export const PRODUCTS: Product[] = [
       { stat: "0%", label: "Synthetic fragrance, silicones, or essential oils" },
     ],
     fullIngredients:
-      "Aqua (Thermal Spring Water), Ascorbic Acid (15%), Propanediol, Glycerin, Ferulic Acid, Rhododendron Ferrugineum Extract, Sodium Hyaluronate, Tocopherol, Panthenol, Xanthan Gum.",
+      "Aqua (Thermal Spring Water), Ascorbic Acid (15%), Propanediol, Niacinamide, Glycerin, Ferulic Acid, Sodium Hyaluronate, Tocopherol, Panthenol, Xanthan Gum.",
     reviews: [
       {
         id: "r1",
@@ -123,38 +131,38 @@ export const PRODUCTS: Product[] = [
         date: "October 2026",
         skinType: "Dry / Post-Procedure",
         comment:
-          "Impeccable pH stability and zero tacky residue under sunscreen. The burgundy glass dropper keeps the serum crystal-amber even months after opening.",
+          "Impeccable pH stability and zero tacky residue under sunscreen. Keeps the serum crystal-amber even months after opening.",
       },
     ],
   },
   {
     id: "lk-moist-02",
     slug: "velvet-ceramide-barrier-cream",
-    name: "Velvet Ceramide Barrier Cream",
-    subtitle: "Biomimetic 5-Ceramide & Squalane Whipped Emulsion",
+    name: "Hydrating Barrier Face Cream",
+    subtitle: "72H Hydration · Biomimetic 5-Ceramide & Squalane Emulsion",
     category: "moisturizers",
     categories: ["moisturizers", "skincare"],
     pillar: "skincare",
-    price: 112,
+    price: 2290,
     rating: 4.9,
     reviewCount: 194,
     badge: "Bestseller",
     isBestseller: true,
     isFeatured: true,
     images: [
-      "/images/product-moisturizer.jpg",
+      "/images/products/bestseller-hydrating-cream.jpg",
+      "/images/products/bestseller-night-cream.jpg",
       "/images/collection-skincare.jpg",
-      "/images/brand-story-atelier.jpg",
     ],
     variants: [
-      { id: "50ml", label: "50 ml / 1.7 fl oz", detail: "Frosted Champagne Jar", price: 112 },
-      { id: "refill", label: "50 ml Refill Pod", detail: "Recyclable Inner Vessel", price: 92 },
-      { id: "100ml", label: "100 ml / 3.4 fl oz", detail: "Maison Size", price: 185 },
+      { id: "50g", label: "50 g / 1.76 oz", detail: "Frosted Champagne Jar", price: 2290 },
+      { id: "refill", label: "50 g Refill Pod", detail: "Recyclable Inner Vessel", price: 1850 },
+      { id: "100g", label: "100 g / 3.5 oz", detail: "Maison Size", price: 3890 },
     ],
     shortDescription:
-      "A cloud-rich barrier repair moisturizer engineered with a 3:1:1 skin-identical ceramide, cholesterol, and fatty-acid matrix.",
+      "A cloud-rich barrier repair moisturizer engineered with a 3:1:1 skin-identical ceramide, cholesterol, and fatty-acid matrix for 72-hour hydration.",
     editorialNotes:
-      "Melts instantly on contact without heaviness, cocooning stressed skin in 72-hour cellular hydration.",
+      "Melts instantly on contact without heaviness, cocooning stressed skin in deep moisture and soothing botanicals.",
     keyActives: [
       {
         name: "Biomimetic Ceramide NP/AP/EOP",
@@ -192,65 +200,59 @@ export const PRODUCTS: Product[] = [
         date: "November 2026",
         skinType: "Dry / Dehydrated",
         comment:
-          "The texture feels like cashmere. Saved my skin barrier during alpine winter travel.",
+          "The texture feels like cashmere. Saved my skin barrier during winter travel.",
       },
     ],
   },
   {
     id: "lk-spf-03",
     slug: "lumiere-mineral-veil-spf50",
-    name: "Lumière Mineral Veil SPF 50+",
-    subtitle: "Invisible Zinc + Ectoin Broad-Spectrum Daily Fluid",
+    name: "Vitamin C Brightening Fluid",
+    subtitle: "Hyaluronic + Niacinamide Illuminating Daily Concentrate",
     category: "sunscreen",
     categories: ["sunscreen", "skincare"],
     pillar: "skincare",
-    price: 78,
+    price: 1890,
     rating: 4.8,
     reviewCount: 162,
     badge: "Bestseller",
     isBestseller: true,
     isFeatured: true,
     images: [
+      "/images/products/bestseller-serum-pump.jpg",
       "/images/product-sunscreen.jpg",
       "/images/collection-skincare.jpg",
-      "/images/product-face-wash.jpg",
     ],
     variants: [
-      { id: "50ml", label: "50 ml / 1.7 fl oz", detail: "Untinted Sheer Ivory", price: 78 },
-      { id: "warm-veil", label: "50 ml Warm Veil", detail: "Sheer Golden Undertone", price: 82 },
+      { id: "30ml", label: "30 ml / 1.0 fl oz", detail: "Brushed Gold Pump", price: 1890 },
+      { id: "50ml", label: "50 ml / 1.7 fl oz", detail: "Atelier Edition", price: 2650 },
     ],
     shortDescription:
-      "An ultra-sheer non-nano mineral fluid that leaves zero white cast while defending against UVA/UVB, blue light, and urban particulates.",
+      "An ultra-sheer botanical daily serum fluid formulated with stabilized Vitamin C, hyaluronic acid, and niacinamide for luminous even tone.",
     editorialNotes:
-      "Leaves a satin, primer-like velvet finish that elevates bare skin or anchors complexion makeup effortlessly.",
+      "Leaves a satin, primer-like velvet finish that elevates bare skin or anchors daily mineral UV defense effortlessly.",
     keyActives: [
       {
-        name: "Non-Nano Zinc Oxide",
-        concentration: "21.0%",
-        benefit: "Broad-spectrum physical UVA/UVB shield gentle enough for rosacea-prone skin.",
+        name: "Vitamin C + Niacinamide",
+        concentration: "10.0%",
+        benefit: "Brightens dullness, refines pores, and evens skin tone.",
       },
       {
-        name: "Extremolyte Ectoin",
+        name: "Multi-Weight Hyaluronic Acid",
         concentration: "2.0%",
-        benefit: "Protects cellular membranes against thermal and blue-light stress.",
-      },
-      {
-        name: "Niacinamide USP",
-        concentration: "3.0%",
-        benefit: "Refines pore appearance and balances midday sebum.",
+        benefit: "Plumps skin texture with weightless hydration.",
       },
     ],
     ritualSteps: [
-      "Shake flacon briskly for three seconds prior to dispensing.",
-      "Apply two finger-lengths as the final step of your morning skincare ritual.",
+      "Press 1–2 pumps gently across clean face and neck every morning.",
+      "Follow with broad-spectrum sun protection during daytime.",
     ],
     clinicalMetrics: [
-      { stat: "PA++++", label: "Highest UVA-PF clinical protection grade" },
-      { stat: "0", label: "White cast across Fitzpatrick I–VI skin tones" },
-      { stat: "80 min", label: "Sweat and humidity resilience" },
+      { stat: "95%", label: "Reported smoother, even-toned complexion" },
+      { stat: "0", label: "White cast or sticky residue across skin tones" },
     ],
     fullIngredients:
-      "Zinc Oxide (21%), Caprylyl Methicone, Ectoin, Niacinamide, Camellia Sinensis Leaf Extract, Bisabolol, Tocopheryl Acetate.",
+      "Aqua, 3-O-Ethyl Ascorbic Acid, Niacinamide, Sodium Hyaluronate, Ectoin, Camellia Sinensis Leaf Extract, Bisabolol, Tocopherol.",
     reviews: [
       {
         id: "r4",
@@ -260,7 +262,7 @@ export const PRODUCTS: Product[] = [
         date: "November 2026",
         skinType: "Deep Olive / Normal",
         comment:
-          "Finally a mineral SPF with zero grey cast on rich skin tones. Sinks in within seconds.",
+          "Sinks in within seconds and leaves the most refined velvet sheen under Indian humidity.",
       },
     ],
   },
@@ -272,7 +274,7 @@ export const PRODUCTS: Product[] = [
     category: "face-wash",
     categories: ["face-wash", "skincare"],
     pillar: "skincare",
-    price: 64,
+    price: 1450,
     rating: 4.9,
     reviewCount: 138,
     badge: "New Arrival",
@@ -280,12 +282,12 @@ export const PRODUCTS: Product[] = [
     isFeatured: true,
     images: [
       "/images/product-face-wash.jpg",
-      "/images/product-sunscreen.jpg",
+      "/images/products/bestseller-serum-pump.jpg",
       "/images/collection-skincare.jpg",
     ],
     variants: [
-      { id: "150ml", label: "150 ml / 5.0 fl oz", detail: "Frosted Glass Pump", price: 64 },
-      { id: "300ml", label: "300 ml / 10.1 fl oz", detail: "Vanity Edition", price: 108 },
+      { id: "150ml", label: "150 ml / 5.0 fl oz", detail: "Frosted Glass Pump", price: 1450 },
+      { id: "300ml", label: "300 ml / 10.1 fl oz", detail: "Vanity Edition", price: 2490 },
     ],
     shortDescription:
       "A cushiony, sulfate-free gel emulsion that lifts mineral SPF, sebum, and city dust while respecting acid-mantle flora.",
@@ -318,66 +320,61 @@ export const PRODUCTS: Product[] = [
   {
     id: "lk-health-05",
     slug: "cellular-omega-nad-complex",
-    name: "Cellular Omega & NAD+ Reserve",
-    subtitle: "Clinical Longevity Softgels + Polyphenol Drops",
+    name: "Revitalizing Night Cream Reserve",
+    subtitle: "Deep Hydration · Overnight Renewal Ceramic Apothecary",
     category: "healthcare",
     categories: ["healthcare", "wellness"],
     pillar: "healthcare",
-    price: 148,
+    price: 2890,
+    compareAtPrice: 3250,
     rating: 4.9,
     reviewCount: 116,
     badge: "Clinical Reserve",
     isBestseller: true,
     images: [
+      "/images/products/bestseller-night-cream.jpg",
       "/images/cat-healthcare.jpg",
       "/images/product-wellness.jpg",
-      "/images/hero-editorial.jpg",
     ],
     variants: [
-      { id: "30day", label: "30-Day Apothecary Set", detail: "60 Softgels + 30ml Drops", price: 148 },
-      { id: "90day", label: "90-Day Quarterly Reserve", detail: "3-Month Clinical Supply", price: 396 },
+      { id: "50g", label: "50 g / 1.76 oz", detail: "Burgundy Ceramic Vessel", price: 2890 },
+      { id: "100g", label: "100 g / 3.5 oz", detail: "Quarterly Atelier Reserve", price: 5190 },
     ],
     shortDescription:
-      "A dual-phase clinical healthcare protocol pairing cold-extracted vegan algae EPA/DHA softgels with bio-available resveratrol and NAD+ precursors.",
+      "An overnight cellular restorative treatment housed in matte burgundy ceramic to nourish, repair, and restore dermal vitality while you sleep.",
     editorialNotes:
-      "Formulated alongside preventive longevity physicians to fortify mitochondrial vitality, vascular clarity, and dermal elasticity from within.",
+      "Formulated alongside clinical specialists to replenish nocturnal barrier lipids and revive morning skin luminosity.",
     keyActives: [
       {
-        name: "Nicotinamide Riboside",
-        concentration: "300 mg",
-        benefit: "Supports cellular NAD+ coenzyme restoration and energy metabolism.",
+        name: "Overnight Peptide Complex",
+        concentration: "4.0%",
+        benefit: "Supports nocturnal dermal repair and elasticity.",
       },
       {
-        name: "Schizochytrium Omega-3",
-        concentration: "950 mg",
-        benefit: "Mercury-free marine algae lipids for cognitive and barrier resilience.",
-      },
-      {
-        name: "Trans-Resveratrol",
-        concentration: "150 mg",
-        benefit: "Activates sirtuin longevity pathways.",
+        name: "Deep Lipid Ceramides",
+        concentration: "3.5%",
+        benefit: "Seals moisture for visibly rested, supple morning skin.",
       },
     ],
     ritualSteps: [
-      "Take two golden softgels with your morning meal.",
-      "Dispense 1 ml of polyphenol elixir into water or directly sublingually.",
+      "Apply generously across clean face and neck as the final evening step.",
     ],
     clinicalMetrics: [
-      { stat: "99.4%", label: "Third-party purity & heavy-metal clearance" },
-      { stat: "3.2x", label: "Higher bioavailability via liposomal encapsulation" },
+      { stat: "97%", label: "Reported calmer, deeply hydrated skin by morning" },
+      { stat: "100%", label: "Dermatologist verified for sensitive skin" },
     ],
     fullIngredients:
-      "Microalgae Oil (EPA/DHA), Nicotinamide Riboside Chloride, Trans-Resveratrol, Astaxanthin, Extra Virgin Olive Polyphenols, Tapioca Softgel.",
+      "Aqua, Squalane, Butyrospermum Parkii Butter, Palmitoyl Tripeptide-1, Ceramide NP, Centella Asiatica Extract, Niacinamide, Tocopherol.",
     reviews: [
       {
         id: "r5",
-        author: "Julian Vance",
-        location: "London",
+        author: "Rohan Deshmukh",
+        location: "Mumbai",
         rating: 5,
         date: "November 2026",
-        skinType: "Daily Longevity Ritual",
+        skinType: "Dry / Combination",
         comment:
-          "Zero fishy aftertaste, clean third-party lab transparency, and noticeable afternoon mental clarity.",
+          "The burgundy ceramic jar looks sculptural on the vanity and my skin wakes up noticeably calm and plump.",
       },
     ],
   },
@@ -389,19 +386,19 @@ export const PRODUCTS: Product[] = [
     category: "wellness",
     categories: ["wellness", "healthcare"],
     pillar: "healthcare",
-    price: 118,
+    price: 2990,
     rating: 4.8,
     reviewCount: 89,
     badge: "New Arrival",
     isNewArrival: true,
     images: [
       "/images/product-wellness.jpg",
-      "/images/brand-story-atelier.jpg",
+      "/images/products/bestseller-night-cream.jpg",
       "/images/cat-healthcare.jpg",
     ],
     variants: [
-      { id: "60caps", label: "60 Porcelain Capsules", detail: "Burgundy Ceramic Vessel", price: 118 },
-      { id: "refill", label: "60-Cap Linen Refill", detail: "Compostable Refill Pouch", price: 96 },
+      { id: "60caps", label: "60 Porcelain Capsules", detail: "Burgundy Ceramic Vessel", price: 2990 },
+      { id: "refill", label: "60-Cap Linen Refill", detail: "Compostable Refill Pouch", price: 2390 },
     ],
     shortDescription:
       "An evening restorative supplement housed in a keepsake matte burgundy ceramic apothecary vessel to quiet cortisol and nourish overnight dermal repair.",
@@ -438,21 +435,21 @@ export const PRODUCTS: Product[] = [
     category: "beauty",
     categories: ["beauty", "skincare"],
     pillar: "beauty",
-    price: 86,
+    price: 2150,
     rating: 4.9,
     reviewCount: 174,
     badge: "Editorial Pick",
-    isBestseller: true,
+    isBestseller: false,
     images: [
       "/images/product-beauty-serum.jpg",
       "/images/cat-beauty.jpg",
-      "/images/product-vitamin-c.jpg",
+      "/images/products/bestseller-vitc-dropper.jpg",
     ],
     variants: [
-      { id: "porcelain-01", label: "01 Ivory Alabaster", detail: "Cool-Neutral", price: 86, swatchColor: "#F2E2D2" },
-      { id: "champagne-02", label: "02 Champagne Silk", detail: "Warm-Neutral", price: 86, swatchColor: "#E5C9A8" },
-      { id: "amber-03", label: "03 Honey Travertine", detail: "Golden Olive", price: 86, swatchColor: "#C89B71" },
-      { id: "espresso-04", label: "04 Deep Umber", detail: "Rich Neutral", price: 86, swatchColor: "#754834" },
+      { id: "porcelain-01", label: "01 Ivory Alabaster", detail: "Cool-Neutral", price: 2150, swatchColor: "#F2E2D2" },
+      { id: "champagne-02", label: "02 Champagne Silk", detail: "Warm-Neutral", price: 2150, swatchColor: "#E5C9A8" },
+      { id: "amber-03", label: "03 Honey Travertine", detail: "Golden Olive", price: 2150, swatchColor: "#C89B71" },
+      { id: "espresso-04", label: "04 Deep Umber", detail: "Rich Neutral", price: 2150, swatchColor: "#754834" },
     ],
     shortDescription:
       "78% active skincare essence infused with mineral-coated silk pigments that blur pores and impart an effortless editorial sheen.",
@@ -500,7 +497,7 @@ export const PRODUCTS: Product[] = [
     category: "beauty",
     categories: ["beauty"],
     pillar: "beauty",
-    price: 54,
+    price: 1390,
     rating: 4.8,
     reviewCount: 142,
     badge: "New Arrival",
@@ -511,9 +508,9 @@ export const PRODUCTS: Product[] = [
       "/images/product-hair-care.jpg",
     ],
     variants: [
-      { id: "bordeaux", label: "01 Maison Burgundy", detail: "Sheer Bitten Wine", price: 54, swatchColor: "#500C1B" },
-      { id: "champagne-rose", label: "02 Champagne Rose", detail: "Luminous Nude", price: 54, swatchColor: "#C9928E" },
-      { id: "fig-velvet", label: "03 Spiced Fig", detail: "Warm Rosewood", price: 54, swatchColor: "#8A4348" },
+      { id: "bordeaux", label: "01 Maison Burgundy", detail: "Sheer Bitten Wine", price: 1390, swatchColor: "#500C1B" },
+      { id: "champagne-rose", label: "02 Champagne Rose", detail: "Luminous Nude", price: 1390, swatchColor: "#C9928E" },
+      { id: "fig-velvet", label: "03 Spiced Fig", detail: "Warm Rosewood", price: 1390, swatchColor: "#8A4348" },
     ],
     shortDescription:
       "A cushioned botanical lip and cheek treatment that washes skin in sheer buildable burgundy elegance while smoothing vertical lip lines.",
@@ -550,7 +547,7 @@ export const PRODUCTS: Product[] = [
     category: "hair-care",
     categories: ["hair-care", "beauty"],
     pillar: "beauty",
-    price: 94,
+    price: 2350,
     rating: 4.9,
     reviewCount: 109,
     badge: "New Arrival",
@@ -561,8 +558,8 @@ export const PRODUCTS: Product[] = [
       "/images/brand-story-atelier.jpg",
     ],
     variants: [
-      { id: "50ml", label: "50 ml / 1.7 fl oz", detail: "Burgundy Glass Pipette", price: 94 },
-      { id: "100ml", label: "100 ml / 3.4 fl oz", detail: "Atelier Size", price: 158 },
+      { id: "50ml", label: "50 ml / 1.7 fl oz", detail: "Burgundy Glass Pipette", price: 2350 },
+      { id: "100ml", label: "100 ml / 3.4 fl oz", detail: "Atelier Size", price: 3950 },
     ],
     shortDescription:
       "A dual-action pre-wash scalp tonic and featherlight mid-length shine serum fortified with 3% Redensyl, rosemary CO2, and Abyssinian lipid.",
@@ -599,15 +596,15 @@ export const PRODUCTS: Product[] = [
     category: "healthcare",
     categories: ["healthcare", "wellness"],
     pillar: "healthcare",
-    price: 68,
+    price: 1790,
     rating: 4.8,
     reviewCount: 77,
     images: [
       "/images/cat-healthcare.jpg",
-      "/images/product-vitamin-c.jpg",
+      "/images/products/bestseller-vitc-dropper.jpg",
     ],
     variants: [
-      { id: "50ml", label: "50 ml / 60 Servings", detail: "Amber Glass Dropper", price: 68 },
+      { id: "50ml", label: "50 ml / 60 Servings", detail: "Amber Glass Dropper", price: 1790 },
     ],
     shortDescription:
       "Concentrated ionic trace minerals and fulvic electrolytes formulated for optimal cellular hydration, electrolyte balance, and metabolic clarity.",
@@ -634,23 +631,23 @@ export const PRODUCTS: Product[] = [
     id: "lk-skincare-11",
     slug: "complete-atelier-barrier-ritual",
     name: "The Complete Atelier Ritual Trio",
-    subtitle: "Gel Wash + Aurelia Vitamin C + Velvet Ceramide Cream",
+    subtitle: "Gel Wash + Aurelia Vitamin C + Hydrating Barrier Cream",
     category: "skincare",
     categories: ["skincare", "face-wash", "vitamin-c-serum", "moisturizers"],
     pillar: "skincare",
-    price: 275,
-    compareAtPrice: 304,
+    price: 6450,
+    compareAtPrice: 7190,
     rating: 5.0,
     reviewCount: 95,
     badge: "Editorial Pick",
     isFeatured: true,
     images: [
       "/images/collection-skincare.jpg",
-      "/images/product-vitamin-c.jpg",
-      "/images/product-moisturizer.jpg",
+      "/images/products/bestseller-vitc-dropper.jpg",
+      "/images/products/bestseller-hydrating-cream.jpg",
     ],
     variants: [
-      { id: "full-trio", label: "Full-Size Trio", detail: "Presented in Ivory Keepsake Box", price: 275 },
+      { id: "full-trio", label: "Full-Size Trio", detail: "Presented in Ivory Keepsake Box", price: 6450 },
     ],
     shortDescription:
       "Our foundational three-step clinical skincare architecture designed to cleanse, brighten, and fortify skin barrier resilience.",
@@ -666,24 +663,24 @@ export const PRODUCTS: Product[] = [
     ritualSteps: [
       "Step 1: Purify with Silk Amino Gel Wash.",
       "Step 2: Illuminate with Aurelia 15% Vitamin C Elixir.",
-      "Step 3: Seal with Velvet Ceramide Barrier Cream.",
+      "Step 3: Seal with Hydrating Barrier Face Cream.",
     ],
     clinicalMetrics: [
       { stat: "98%", label: "Overall complexion luminosity improvement" },
     ],
     fullIngredients:
-      "Includes full-size formulations of Silk Amino Purifying Gel Wash (150ml), Aurelia 15% Vitamin C Elixir (30ml), and Velvet Ceramide Barrier Cream (50ml).",
+      "Includes full-size formulations of Silk Amino Purifying Gel Wash (150ml), Aurelia 15% Vitamin C Elixir (30ml), and Hydrating Barrier Face Cream (50g).",
     reviews: [],
   },
   {
     id: "lk-hair-12",
     slug: "silk-keratin-scalp-cleanser",
-    name: "botanical-scalp-micro-exfoliating-wash",
+    name: "Botanical Scalp Purifying Wash",
     subtitle: "PHA + Bamboo Charcoal Gentle Scalp Purifier",
     category: "hair-care",
     categories: ["hair-care", "beauty"],
     pillar: "beauty",
-    price: 62,
+    price: 1590,
     rating: 4.7,
     reviewCount: 64,
     images: [
@@ -691,7 +688,7 @@ export const PRODUCTS: Product[] = [
       "/images/product-hair-care.jpg",
     ],
     variants: [
-      { id: "200ml", label: "200 ml / 6.7 fl oz", detail: "Frosted Matte Pump", price: 62 },
+      { id: "200ml", label: "200 ml / 6.7 fl oz", detail: "Frosted Matte Pump", price: 1590 },
     ],
     shortDescription:
       "A gentle gluconolactone PHA scalp cleanser that dissolves buildup while leaving hair airy, lifted, and supple.",
@@ -715,9 +712,6 @@ export const PRODUCTS: Product[] = [
     reviews: [],
   },
 ];
-
-// Clean display name fix for lk-hair-12
-PRODUCTS[11].name = "Botanical Scalp Purifying Wash";
 
 export function getProductBySlug(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);

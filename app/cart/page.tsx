@@ -13,6 +13,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { formatINR } from "@/data/products";
 import { RecentlyViewedSection } from "@/components/RecentlyViewedSection";
 
 export default function CartPage() {
@@ -32,7 +33,7 @@ export default function CartPage() {
   const [checkoutDone, setCheckoutDone] = useState(false);
 
   const discount = promoApplied ? Math.round(cartSubtotal * 0.1) : 0;
-  const shipping = cartSubtotal >= 150 || cartSubtotal === 0 ? 0 : 18;
+  const shipping = cartSubtotal >= 4999 || cartSubtotal === 0 ? 0 : 199;
   const total = Math.max(0, cartSubtotal - discount + shipping);
 
   const handleApplyPromo = (e: React.FormEvent) => {
@@ -139,7 +140,7 @@ export default function CartPage() {
                             {item.variantLabel}
                           </p>
                           <p className="mt-1 text-xs text-charcoal/50">
-                            ${item.price} each
+                            {formatINR(item.price)} each
                           </p>
                         </div>
 
@@ -178,8 +179,8 @@ export default function CartPage() {
                             </button>
                           </div>
 
-                          <span className="w-20 text-right font-serif text-xl text-charcoal">
-                            ${item.price * item.quantity}
+                          <span className="w-24 text-right font-serif text-xl text-charcoal">
+                            {formatINR(item.price * item.quantity)}
                           </span>
 
                           <button
@@ -234,17 +235,17 @@ export default function CartPage() {
                   <dl className="mt-6 space-y-3 border-b border-charcoal/10 pb-6 text-sm">
                     <div className="flex justify-between">
                       <dt className="text-charcoal/70">Subtotal</dt>
-                      <dd className="font-medium">${cartSubtotal}</dd>
+                      <dd className="font-medium">{formatINR(cartSubtotal)}</dd>
                     </div>
                     {promoApplied && (
                       <div className="flex justify-between text-burgundy">
                         <dt>Atelier Privilege (LOWKEY10)</dt>
-                        <dd>-${discount}</dd>
+                        <dd>-{formatINR(discount)}</dd>
                       </div>
                     )}
                     <div className="flex justify-between">
                       <dt className="text-charcoal/70">Express Shipping</dt>
-                      <dd>{shipping === 0 ? "Complimentary" : `$${shipping}`}</dd>
+                      <dd>{shipping === 0 ? "Complimentary" : formatINR(shipping)}</dd>
                     </div>
                   </dl>
 
@@ -279,7 +280,7 @@ export default function CartPage() {
                       Estimated Total
                     </span>
                     <span className="font-serif text-3xl text-burgundy">
-                      ${total}
+                      {formatINR(total)}
                     </span>
                   </div>
 

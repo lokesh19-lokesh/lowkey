@@ -5,8 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
+import { formatINR } from "@/data/products";
 
-const FREE_SHIPPING_THRESHOLD = 150;
+const FREE_SHIPPING_THRESHOLD = 4999;
 
 export function CartDrawer() {
   const {
@@ -78,7 +79,7 @@ export function CartDrawer() {
             <p className="text-xs text-charcoal/80">
               {remainingForFreeShipping === 0
                 ? "You have unlocked complimentary Atelier Express Shipping & gift wrapping."
-                : `Add $${remainingForFreeShipping} more for complimentary Express Shipping.`}
+                : `Add ${formatINR(remainingForFreeShipping)} more for complimentary Express Shipping.`}
             </p>
             <div className="mt-2 h-1 w-full overflow-hidden bg-beige">
               <div
@@ -193,7 +194,7 @@ export function CartDrawer() {
                         </button>
                       </div>
                       <span className="text-sm font-medium text-charcoal">
-                        ${item.price * item.quantity}
+                        {formatINR(item.price * item.quantity)}
                       </span>
                     </div>
                   </div>
@@ -211,7 +212,7 @@ export function CartDrawer() {
                 Subtotal
               </span>
               <span className="font-serif text-2xl text-charcoal">
-                ${cartSubtotal}
+                {formatINR(cartSubtotal)}
               </span>
             </div>
             <p className="mt-1 text-xs text-charcoal/55">
