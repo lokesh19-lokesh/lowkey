@@ -84,7 +84,7 @@ export function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-champagne/15 pt-8 text-xs text-champagne/60 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} LOWKEY Maison de Beauté & Santé. All rights reserved.</p>
+          <p>© 2026 LOWKEY Maison de Beauté &amp; Santé. All rights reserved.</p>
           <p className="tracking-[0.14em] uppercase text-[11px]">
             Quiet Luxury · Clinical Integrity
           </p>
